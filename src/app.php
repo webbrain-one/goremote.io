@@ -43,11 +43,12 @@ $app['twig'] = $app->share($app->extend('twig', function($twig, $app) {
 
     $function = new Twig_SimpleFunction('slugify', function($string) use($app) {
         $string = preg_replace('/[^ a-zA-Z0-9\/\-]/', '', $string);
-        return str_replace(
+        $slug = str_replace(
             [' ', '_', '/'],
             ['-', '-', '-'],
             strtolower($string)
             );
+        return $slug ?: 'job';
     });
 
     $twig->addFunction($function);
